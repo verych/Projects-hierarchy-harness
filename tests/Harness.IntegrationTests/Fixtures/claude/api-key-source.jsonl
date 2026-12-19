@@ -1,0 +1,1 @@
+{"type":"system","subtype":"init","session_id":"11111111-1111-1111-1111-111111111111","tools":["StructuredOutput"],"mcp_servers":[],"model":"claude-haiku-5-5","apiKeySource":"ANTHROPIC_API_KEY","claude_code_version":"2.1.306"}

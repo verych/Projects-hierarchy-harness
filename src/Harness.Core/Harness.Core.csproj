@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Core: tree, ACL, tickets, contexts, scheduler. No WPF, SQLite or concrete CLI here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- LibraryImport (GetFinalPathNameByHandle) needs generated marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Cronos" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Harness.Core.Tests" />
+    <InternalsVisibleTo Include="Harness.IntegrationTests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+# Build & package outputs
+bin/
+obj/
+node_modules/
+dist/
+artifacts/
+src/Harness.App/wwwroot/
+
+# IDE & user files
+*.user
+.vs/
+.vscode/
+
+# Tests & logs
+TestResults/
+*.trx
+*.log
+
+# Local secrets, private scratch, and R&D
+.env
+.env.*
+*.snk
+*.pfx
+*.pem
+*.key
+local/
+private/
+spike/
+

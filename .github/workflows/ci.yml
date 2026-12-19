@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: src/Harness.Web/package-lock.json
+
+      - name: Build and test frontend
+        working-directory: src/Harness.Web
+        shell: pwsh
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Build and test .NET solution
+        shell: pwsh
+        run: |
+          dotnet test HierarchyHarness.slnx --configuration Release --verbosity normal
+
+      - name: Verify Release desktop build
+        shell: pwsh
+        run: |
+          dotnet build src/Harness.App/Harness.App.csproj -c Release --no-restore

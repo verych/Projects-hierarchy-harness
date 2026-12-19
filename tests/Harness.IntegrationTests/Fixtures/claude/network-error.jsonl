@@ -1,0 +1,5 @@
+{"type":"system","subtype":"init","session_id":"643dbc47-27e0-4112-b2a2-fce62f45bb82","tools":["StructuredOutput"],"mcp_servers":[],"model":"claude-haiku-5-5","apiKeySource":"none","claude_code_version":"2.1.306"}
+{"type":"system","subtype":"api_retry","attempt":1,"max_retries":10,"retry_delay_ms":551,"error_status":null,"error":"unknown","session_id":"643dbc47-27e0-4112-b2a2-fce62f45bb82"}
+{"type":"system","subtype":"api_retry","attempt":10,"max_retries":10,"retry_delay_ms":39444,"error_status":null,"error":"unknown","session_id":"643dbc47-27e0-4112-b2a2-fce62f45bb82"}
+{"type":"assistant","message":{"model":"<synthetic>","role":"assistant","content":[{"type":"text","text":"API Error: Connection dropped (ECONNRESET)"}]},"session_id":"643dbc47-27e0-4112-b2a2-fce62f45bb82","error":"server_error","is_api_error_message":true}
+{"duration_api_ms":0,"session_id":"643dbc47-27e0-4112-b2a2-fce62f45bb82","total_cost_usd":0,"usage":{"input_tokens":0,"output_tokens":0},"terminal_reason":"api_error","is_error":true,"num_turns":1,"subtype":"success","api_error_status":null,"result":"API Error: Connection dropped (ECONNRESET)","type":"result"}

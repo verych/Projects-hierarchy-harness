@@ -1,0 +1,1 @@
+Sanitized from a real spike run on 2026-10-23 (Claude Code 2.1.306): emails, org ids, cwd and signatures removed; rate-limited.jsonl and api-key/tools files are constructed for negative tests (marked synthetic).
