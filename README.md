@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md) | [User Guide (RU)](docs/user-guide.md)
 
+Step-by-step walkthrough with screenshots (a real run of a six-agent team on Codex, Claude, Kimi and GLM): [Быстрый старт (RU)](README.ru.md#быстрый-старт-команда-из-шести-агентов).
+
 A local Windows desktop application for building, running, and auditing **hierarchical AI agent teams** (manager → subordinates) with strict context isolation, fine-grained file/Git permissions, an approval queue, point-in-time file backups, an MCP tool broker, an AppContainer command sandbox, and local scheduling.
 
 > **Status:** `0.4.0` (preview). Runs locally on Windows 10/11 x64 using SQLite; no web server is required. The desktop UI is currently in Russian.

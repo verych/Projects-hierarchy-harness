@@ -57,7 +57,8 @@ public sealed class MediaOperations(HarnessRuntime rt)
             throw HarnessException.Denied("Изображения с локальных и внутренних адресов не загружаются.");
         var network = rt.Store.Read(s => NetworkProfiles.Resolve(new Core.Model.NetworkSettings(), null, NetworkProfiles.ForApp(s), rt.Secrets));
         using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        request.Headers.UserAgent.ParseAdd("HierarchyHarness/0.4 (report illustrations)");
+        // Wikimedia answers 429 to clients without a project link in the User-Agent (its UA policy).
+        request.Headers.UserAgent.ParseAdd("HierarchyHarness/0.4 (https://github.com/verych/Projects-hierarchy-harness)");
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(TimeSpan.FromSeconds(30));
         HttpResponseMessage sent;
